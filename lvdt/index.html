@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#edf3f2" />
+  <title>LVDT LAB // 差动变压器位移传感器</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23132a2e'/%3E%3Cpath d='M7 16h18M11 12v8M16 10v12M21 12v8' stroke='%235fd1cf' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M5 16h22M10 11v10M16 8v16M22 11v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <b>LVDT LAB</b>
+          <small>DIFFERENTIAL TRANSFORMER / FIELD INSTRUMENT</small>
+        </span>
+      </div>
+
+      <div class="top-model">
+        <span class="model-kicker">MODEL LVDT-25</span>
+        <b>LINEAR VARIABLE DIFFERENTIAL TRANSFORMER</b>
+        <span class="system-status"><i></i> CORE TRACKING</span>
+      </div>
+
+      <div class="top-stats">
+        <div><span>POSITION</span><b id="topPosition">+4.50</b><i>mm</i></div>
+        <div><span>V<sub>OUT</sub></span><b id="topVout">0.54</b><i>V<sub>AC</sub></i></div>
+        <div><span>PHASE</span><b id="topPhase">0°</b></div>
+      </div>
+
+      <button class="icon-btn" id="fullscreenBtn" type="button" title="全屏" aria-label="全屏">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <aside class="panel left-panel">
+      <div class="panel-head">
+        <span><i class="head-dot"></i> COMPONENT INDEX</span>
+        <span id="partCount">08 MODULES</span>
+      </div>
+
+      <div class="left-intro">
+        <span class="eyebrow">INDUCTIVE DISPLACEMENT / SECTION MODEL</span>
+        <h1>LVDT <em>25</em></h1>
+        <p>一个初级线圈、两个对称次级线圈和一根可动铁芯，把直线位移转换成差动交流电压。</p>
+        <div class="spec-strip">
+          <div><b>±12.5</b><span>MM</span></div>
+          <div><b>3.0</b><span>kHz</span></div>
+          <div><b>0.25</b><span>%FS</span></div>
+        </div>
+      </div>
+
+      <div class="mode-bar" id="modeBar" role="tablist" aria-label="模型显示模式">
+        <button class="mode-btn is-active" data-mode="cutaway" type="button">剖面模型</button>
+        <button class="mode-btn" data-mode="product" type="button">实际产品</button>
+      </div>
+
+      <div class="list-hint"><span id="partHint">点击部件查看信息</span><i>08 PARTS</i></div>
+      <div class="part-list" id="partList" role="list"></div>
+
+      <div class="panel-foot">
+        <span><i class="status-dot"></i> INSTRUMENT READY</span>
+        <span>CAL. 2026.11</span>
+      </div>
+    </aside>
+
+    <main class="stage" id="stage">
+      <div class="stage-glow"></div>
+      <div class="stage-badge" id="stageBadge"><i></i> SECTION / COIL ASSEMBLY</div>
+      <div class="label-layer" id="labelLayer"></div>
+      <div class="stage-tip">DRAG TO ORBIT · SCROLL TO ZOOM · MOVE THE CORE WITH THE SLIDER</div>
+    </main>
+
+    <aside class="panel right-panel">
+      <div class="panel-head">
+        <span><i class="head-dot head-dot--amber"></i> MEASUREMENT CHAIN</span>
+        <span class="panel-live"><i></i> LIVE</span>
+      </div>
+
+      <div class="selection-head">
+        <div class="selection-meta">
+          <span id="selectionCode">HS-01</span>
+          <span id="selectionCategory">STRUCTURE</span>
+        </div>
+        <div class="selection-title">
+          <h2 id="selectionName">不锈钢外壳 / 磁屏蔽</h2>
+          <span id="selectionEn">STAINLESS HOUSING</span>
+        </div>
+        <b class="selection-index" id="selectionIndex">01</b>
+      </div>
+
+      <div class="live-card">
+        <div class="live-power-head">
+          <span>CORE POSITION</span>
+          <span class="live-state" id="positionState">OFFSET +</span>
+        </div>
+        <div class="live-power">
+          <b id="livePosition">+4.50</b><i>mm</i>
+        </div>
+        <div class="position-track">
+          <span class="track-null"></span>
+          <span class="track-marker" id="positionMarker"></span>
+        </div>
+        <div class="position-ends"><span>−12.5</span><span>NULL</span><span>+12.5</span></div>
+        <div class="live-row live-row--primary">
+          <div><span>E<sub>1</sub> / SEC A</span><b id="liveE1">1.76</b><i>V<sub>rms</sub></i></div>
+          <div><span>E<sub>2</sub> / SEC B</span><b id="liveE2">1.24</b><i>V<sub>rms</sub></i></div>
+          <div><span>PHASE</span><b id="livePhase">0°</b></div>
+        </div>
+        <div class="live-row live-row--out">
+          <div><span>DIFFERENTIAL V<sub>OUT</sub></span><b id="liveVout">0.54</b><i>V<sub>AC</sub></i></div>
+          <div><span>CONDITIONED</span><b id="liveConditioned">6.32</b><i>V DC</i></div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-head">
+          <span>SIGNAL SCOPE</span>
+          <span id="scopeHint">3.0 kHz CARRIER</span>
+        </div>
+        <canvas id="scopeCanvas" aria-label="LVDT 激励与输出波形"></canvas>
+        <div class="chart-legend">
+          <span><i class="legend-dot legend-exc"></i>PRIMARY EXC</span>
+          <span><i class="legend-dot legend-vout"></i>V<sub>OUT</sub></span>
+          <span class="scope-phase" id="scopePhase">IN PHASE</span>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-head">
+          <span>DIFFERENTIAL SCHEMATIC</span>
+          <span>AC / SERIES OPPOSING</span>
+        </div>
+        <canvas id="schematicCanvas" aria-label="LVDT 差动接线示意"></canvas>
+      </div>
+
+      <div class="process-board">
+        <div class="process-head">
+          <span>SIGNAL CONDITIONING</span>
+          <span id="conditionerState">DEMOD ACTIVE</span>
+        </div>
+        <div class="signal-chain">
+          <span>OSC</span><i>→</i><span class="chain-core">LVDT</span><i>→</i><span>DEMOD</span><i>→</i><span>FILTER</span><i>→</i><span>DAQ</span>
+        </div>
+        <div class="monitor-grid">
+          <div><span>SENSITIVITY</span><b>132</b><i>mV/mm</i></div>
+          <div><span>LINEARITY</span><b>±0.25</b><i>%FS</i></div>
+          <div><span>RESOLUTION</span><b>∞</b></div>
+          <div><span>PROTECTION</span><b>IP67</b></div>
+        </div>
+      </div>
+
+      <div class="part-description" id="partDescription">不锈钢外壳同时承担机械保护、磁屏蔽和安装基准。内部线圈组件与可动铁芯完全无接触，推杆穿过两端轴承，适合振动和液压缸等长期位移测量。</div>
+
+      <div class="material-row">
+        <div><span>MATERIAL</span><b id="materialValue">316L 不锈钢</b></div>
+        <div><span>MASS</span><b id="massValue">0.42 KG</b></div>
+      </div>
+
+      <div class="panel-actions">
+        <button class="action-btn" id="focusBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          聚焦部件
+        </button>
+        <button class="action-btn" id="resetBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          复位视图
+        </button>
+      </div>
+    </aside>
+
+    <section class="bottom-bar">
+      <div class="control-cluster motion-cluster">
+        <div class="cluster-head"><span>DISPLACEMENT</span><b id="positionValue">+4.50 MM</b></div>
+        <div class="range-row">
+          <input id="positionSlider" class="range range--blue" type="range" min="-12.5" max="12.5" value="4.5" step="0.1" aria-label="铁芯位移" />
+          <button class="mini-btn" id="zeroBtn" type="button">归零</button>
+        </div>
+        <div class="range-ends"><span>−12.5</span><span>0</span><span>+12.5 mm</span></div>
+      </div>
+
+      <div class="control-cluster vibration-cluster">
+        <div class="cluster-head"><span>VIBRATION INPUT</span><button class="toggle-btn" id="autoToggle" type="button"><i></i> AUTO</button></div>
+        <div class="vibration-row">
+          <label>FREQ <b id="freqValue">1.2</b><i>Hz</i><input id="freqSlider" class="range range--thin" type="range" min="0.2" max="3" step="0.1" value="1.2" aria-label="振动频率" /></label>
+          <label>AMP <b id="ampValue">8.0</b><i>mm</i><input id="ampSlider" class="range range--thin" type="range" min="1" max="12.5" step="0.1" value="8" aria-label="振动幅度" /></label>
+        </div>
+      </div>
+
+      <div class="control-cluster excitation-cluster">
+        <div class="cluster-head"><span>EXCITATION</span><b id="excitationValue">3.0 kHz</b></div>
+        <div class="excitation-row">
+          <div class="chip-row" id="excChips">
+            <button class="exc-chip" data-exc="1000" type="button">1k</button>
+            <button class="exc-chip is-active" data-exc="3000" type="button">3k</button>
+            <button class="exc-chip" data-exc="5000" type="button">5k</button>
+          </div>
+          <span class="exc-note">3 V<sub>rms</sub> / ±12.5 mm</span>
+        </div>
+      </div>
+
+      <div class="control-cluster view-cluster">
+        <div class="cluster-head"><span>VIEWPORT / SYSTEM</span><b id="viewLabel">ORBIT</b></div>
+        <div class="view-row" id="viewBtns">
+          <button class="view-btn is-active" data-view="iso" type="button">等轴</button>
+          <button class="view-btn" data-view="side" type="button">剖面</button>
+          <button class="view-btn" data-view="top" type="button">俯视</button>
+          <button class="view-btn" data-view="end" type="button">端面</button>
+          <button class="icon-text-btn" id="snapshotBtn" type="button">快照</button>
+          <button class="icon-text-btn" id="finishBtn" type="button">蓝色外壳</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/addons/"
+      }
+    }
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
