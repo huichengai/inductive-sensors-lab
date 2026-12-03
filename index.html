@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INDUCTIVE LAB · 电感式传感器交互模型</title>
+  <meta name="description" content="电感式传感器交互模型合集：LVDT 差动变压器位移传感器与电磁炉涡流拆解。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <header class="top">
+    <a class="brand" href="./">
+      <span class="brand-mark">IL</span>
+      <span><b>INDUCTIVE LAB</b><small>电感式传感器 · INTERACTIVE MODELS</small></span>
+    </a>
+    <div class="top-meta"><span>CATEGORY / 03</span><b>INDUCTIVE SENSOR</b><i>2 MODELS ONLINE</i></div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><span>传感器与检测技术</span><i></i><span>虚拟实验合集</span></div>
+      <h1>电感式<br /><em>传感器</em></h1>
+      <p>把“位移 / 涡流”变成可观察的电感变化。两个交互模型，分别对应差动变压器位移测量与电磁炉涡流加热。</p>
+      <div class="hero-stats">
+        <div><span>MODELS</span><b>02</b></div>
+        <div><span>TYPE</span><b>电感式</b></div>
+        <div><span>MODE</span><b>3D 交互</b></div>
+      </div>
+    </section>
+
+    <section class="cards" aria-label="电感式传感器模型">
+      <article class="card">
+        <a class="card-media" href="lvdt/" aria-label="打开 LVDT 差动变压器位移传感器">
+          <img src="assets/lvdt.png" alt="LVDT 差动变压器模型预览" />
+          <span class="badge">01 / LVDT</span>
+          <span class="open">打开模型 ↗</span>
+        </a>
+        <div class="card-body">
+          <div class="card-kicker">DISPLACEMENT · 位移测量</div>
+          <h2>LVDT 差动变压器</h2>
+          <p>铁芯移动改变两个次级线圈的互感，差动输出与位移成线性关系。可拆解观察线圈、铁芯与信号调理。</p>
+          <div class="tags"><span>差动电感</span><span>位移 → 电压</span><span>可拆解</span></div>
+          <a class="btn" href="lvdt/">进入交互界面 <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="card-media" href="induction-cooker/" aria-label="打开电磁炉拆解可视化">
+          <img src="assets/cooker.png" alt="电磁炉拆解模型预览" />
+          <span class="badge">02 / COOKER</span>
+          <span class="open">打开模型 ↗</span>
+        </a>
+        <div class="card-body">
+          <div class="card-kicker">EDDY CURRENT · 涡流加热</div>
+          <h2>电磁炉拆解</h2>
+          <p>交变磁场在锅底感应出涡流，涡流焦耳热直接加热锅体。拆解观察线圈盘、控制板、风扇与温度传感器。</p>
+          <div class="tags"><span>电涡流</span><span>电磁感应</span><span>热场演示</span></div>
+          <a class="btn" href="induction-cooker/">进入交互界面 <span>→</span></a>
+        </div>
+      </article>
+    </section>
+
+    <section class="note">
+      <span class="note-index">INDUCTIVE / 03</span>
+      <p><b>同一类，不同路径。</b> LVDT 利用互感变化测量位移，电磁炉利用涡流效应产生热量；两者都把电感/电磁耦合作为核心物理量。</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>INDUCTIVE LAB · 教学交互模型</span>
+    <span>LVDT / INDUCTION COOKER</span>
+  </footer>
+</body>
+</html>
